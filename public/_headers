@@ -1,0 +1,10 @@
+/queue
+  X-Robots-Tag: noindex, nofollow, noarchive
+/checkout/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/account
+  X-Robots-Tag: noindex, nofollow, noarchive
+/admin/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/feed.xml
+  X-Robots-Tag: noindex, follow

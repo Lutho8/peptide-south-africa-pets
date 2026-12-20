@@ -14,7 +14,8 @@
     "build:blog": "node scripts/build-blog-static.mjs",
     "test:seo": "node scripts/check-seo.mjs",
     "test:enquiry": "playwright test",
-    "test:enquiry:prerender": "ENQUIRY_PRERENDER=1 playwright test"
+    "test:enquiry:prerender": "ENQUIRY_PRERENDER=1 playwright test",
+    "build:cloudflare": "node scripts/apply-pets-proxy.mjs && node scripts/set-site-url.mjs && npm run build && node scripts/cloudflare/flatten-html.mjs dist"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

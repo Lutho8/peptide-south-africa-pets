@@ -34,6 +34,72 @@ export function petsSessionId(): string {
   }
 }
 
+const SOURCE_KEY = 'psa_pets_article_source'
+const SOURCE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000
+const CONSENT_KEYS = ['psa-cookie-consent', 'rtt-cookie-consent']
+
+type ArticleSource = { source_page: string; source_idea?: string }
+
+/** Article opened before the visitor answered the cookie notice. */
+let pendingArticle: ArticleSource | null = null
+let lastRecordedPage: string | null = null
+
+function analyticsAccepted(): boolean {
+  try {
+    return CONSENT_KEYS.some((key) => window.localStorage.getItem(key) === 'accepted')
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Remembers the last article a visitor opened, so an order placed within 30
+ * days can be counted against that page. Only with analytics consent. Uses
+ * localStorage because the sign-in email link opens a new tab.
+ */
+export function recordArticleOpened(slug: string, ideaId?: string): void {
+  const source: ArticleSource = {
+    source_page: `/blog/${slug}`,
+    ...(ideaId ? { source_idea: ideaId } : {}),
+  }
+  if (!analyticsAccepted()) {
+    pendingArticle = source
+    return
+  }
+  pendingArticle = null
+  if (lastRecordedPage === source.source_page) return
+  lastRecordedPage = source.source_page
+  try {
+    window.localStorage.setItem(SOURCE_KEY, JSON.stringify({ ...source, at: Date.now() }))
+  } catch {
+    /* storage full / private mode — the visit is still counted below */
+  }
+  trackPets('pets_evidence_opened', source)
+}
+
+/** Call when the visitor accepts analytics on the page they are reading. */
+export function flushPendingArticle(): void {
+  if (!pendingArticle) return
+  recordArticleOpened(pendingArticle.source_page.replace('/blog/', ''), pendingArticle.source_idea)
+}
+
+/** The article behind this order, or {} when it is unknown. */
+export function articleSource(): Partial<ArticleSource> {
+  if (!analyticsAccepted()) return {}
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(SOURCE_KEY) || 'null') as
+      | (ArticleSource & { at: number })
+      | null
+    if (!saved || !(Date.now() - saved.at < SOURCE_MAX_AGE_MS)) return {}
+    return {
+      source_page: saved.source_page,
+      ...(saved.source_idea ? { source_idea: saved.source_idea } : {}),
+    }
+  } catch {
+    return {}
+  }
+}
+
 declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void

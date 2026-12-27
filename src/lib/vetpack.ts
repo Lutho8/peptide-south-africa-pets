@@ -56,7 +56,9 @@ export function handoutForProduct(slug: string, locale: Locale = 'en'): VetHando
     : translate(locale, 'vetpack.dose.drops')
   const monitoring = translate(
     locale,
-    product.slug === 'immune-thymogen' ? 'vetpack.mon.immune' : 'vetpack.mon.default',
+    isCollagen
+      ? 'vetpack.mon.scoop'
+      : product.slug === 'immune-thymogen' ? 'vetpack.mon.immune' : 'vetpack.mon.default',
   )
 
   return {

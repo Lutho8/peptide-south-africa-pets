@@ -71,6 +71,7 @@ const PUBLISHED = '2026-12-27'
 /* PSA037 */
 const LEGAL: BlogArticle = {
   slug: 'are-peptides-legal-for-pets-south-africa',
+  ideaId: 'PSA037',
   title: 'Are Peptides Legal for Pets in South Africa?',
   metaDescription:
     'It depends on the product and what it is sold for. How South African rules treat animal medicines, stock remedies and research vials, and what your vet can apply for.',
@@ -174,6 +175,7 @@ const LEGAL: BlogArticle = {
 /* PSA038: replaces the earlier article at this address */
 const BPC157_DOGS_SA: BlogArticle = {
   slug: 'bpc-157-south-africa',
+  ideaId: 'PSA038',
   title: 'BPC-157 for Dogs in South Africa: Evidence, Status and Price',
   metaDescription:
     'BPC-157 has been studied in beagles, but no trial we found shows it heals injured pet dogs. What is known, its status in South Africa, the price and what to ask your vet.',
@@ -273,6 +275,7 @@ const BPC157_DOGS_SA: BlogArticle = {
 /* PSA039 */
 const SELLER_CHECK: BlogArticle = {
   slug: 'check-pet-peptide-seller-south-africa',
+  ideaId: 'PSA039',
   title: 'How to Check a Pet Peptide Seller in South Africa',
   metaDescription:
     'Seven checks before you pay for a pet peptide online: contents, price, lab report, claims, status, contact details and delivery. Includes our own answers.',
@@ -359,6 +362,7 @@ const SELLER_CHECK: BlogArticle = {
 /* PSA040 */
 const VIAL_STORAGE: BlogArticle = {
   slug: 'pet-peptide-vial-storage-vet-questions',
+  ideaId: 'PSA040',
   title: 'Pet Peptide Vials: What Is Inside, Storage and Vet Questions',
   metaDescription:
     'What a peptide vial for pets contains, how to keep it safely away from animals and children, and what to ask your vet. We do not give mixing amounts, and here is why.',
@@ -471,6 +475,7 @@ const VIAL_STORAGE: BlogArticle = {
 /* PSA041 */
 const GLP1_PETS: BlogArticle = {
   slug: 'retatrutide-tirzepatide-dogs-cats',
+  ideaId: 'PSA041',
   title: 'Can Dogs or Cats Have Retatrutide or Tirzepatide?',
   metaDescription:
     'No, do not give either to a dog or cat. What is known about these weight-loss drugs in pets, what to do if your pet gets into a vial or pen, and safer ways to help.',
@@ -584,6 +589,7 @@ const GLP1_PETS: BlogArticle = {
 /* PSA042 */
 const BPC_PRICE: BlogArticle = {
   slug: 'bpc-157-for-dogs-price-south-africa',
+  ideaId: 'PSA042',
   title: 'BPC-157 for Dogs: Price in South Africa',
   metaDescription:
     'Our BPC-157 research vial is R895, plus R89 delivery or free delivery from R1,500. See the delivered price, what is not included and what to check with your vet first.',
@@ -665,6 +671,7 @@ const BPC_PRICE: BlogArticle = {
 /* PSA043 */
 const RECOVERY_PRICE: BlogArticle = {
   slug: 'recovery-blend-dogs-price-south-africa',
+  ideaId: 'PSA043',
   title: 'Recovery Blend (BPC-157 + TB-500): Price in South Africa',
   metaDescription:
     'Our BPC-157 and TB-500 Recovery Blend is R1,195 a vial, or R1,284 delivered. How it compares with BPC-157 alone, and what has been tested in dogs.',

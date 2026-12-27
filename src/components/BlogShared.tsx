@@ -27,7 +27,7 @@ export function RelatedProductCard({ slug }: { slug: string }) {
       />
       <div className="min-w-0 flex-1">
         <p className="mono-label !text-[10px] text-amber-deep">
-          {product.comingSoon ? chrome.inDevelopment : chrome.comingSoon}
+          {product.comingSoon ? chrome.inDevelopment : chrome.inStock}
         </p>
         <p className="mt-1 truncate font-serif text-lg font-semibold text-espresso group-hover:text-amber-deep">
           {product.name}

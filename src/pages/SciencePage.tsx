@@ -375,7 +375,7 @@ export default function SciencePage() {
           </h2>
           <p className="mx-auto mt-8 max-w-[640px] text-[1.0625rem] leading-[1.75] text-[#F7F1E5]/80">
             No pet peptide product — from PSA or any competitor — is approved by the FDA or SAHPRA.
-            Our products are in development and are not veterinary medicines. They are not intended
+            Our products are not veterinary medicines. They are not intended
             to diagnose, treat, cure or prevent any disease. Evidence levels vary by compound, and
             we label them honestly. Always consult your veterinarian before starting your pet on
             any supplement.
@@ -383,10 +383,10 @@ export default function SciencePage() {
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
-              to="/waitlist"
+              to="/product/mobility-collagen"
               className={`${SERIF} inline-flex items-center gap-2 rounded-full bg-[#D97E3F] px-8 py-4 text-lg font-semibold text-[#FFFDF9] transition-colors duration-300 hover:bg-[#B25E26]`}
             >
-              Join the waitlist <span aria-hidden>→</span>
+              See Mobility Collagen <span aria-hidden>→</span>
             </Link>
             <Link
               to="/"

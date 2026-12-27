@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { ArrowLeft, ArrowRight, FileText } from 'lucide-react'
@@ -13,6 +14,7 @@ import { ArticleCard, OrderCard, RelatedProductCard } from '@/components/BlogSha
 import { fmtDate, renderWithCitations, useBlogChrome } from '@/lib/blogChrome'
 import PreferredSourcesButton from '@/components/PreferredSourcesButton'
 import { asset } from '@/lib/asset'
+import { recordArticleOpened } from '@/lib/analytics'
 import FounderDogDiary from '@/components/FounderDogDiary'
 import dogDiary from '@/lib/founderDogVideos.json'
 
@@ -26,6 +28,12 @@ export default function BlogArticlePage() {
   const { slug } = useParams<{ slug: string }>()
   const article = getArticleBySlug(slug)
   const chrome = useBlogChrome()
+  const openedSlug = article?.slug
+  const ideaId = article?.ideaId
+
+  useEffect(() => {
+    if (openedSlug) recordArticleOpened(openedSlug, ideaId)
+  }, [openedSlug, ideaId])
 
   if (!article) {
     return (

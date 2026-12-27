@@ -7,7 +7,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { FlaskConical, FileCheck2, ShieldCheck } from 'lucide-react'
 import type { Product, ProductDetail } from '@/lib/data'
-import { getProductBySlug, getProductDetail, PRODUCTS, BATCH_BY_SLUG, LAUNCH_BATCH } from '@/lib/data'
+import { getProductBySlug, getProductDetail, priceForSlug, PRODUCTS, BATCH_BY_SLUG, LAUNCH_BATCH } from '@/lib/data'
 import { addToCart, isCheckoutEligible } from '@/lib/cart'
 import { trackPets } from '@/lib/analytics'
 import ComingSoonBadge from '@/components/ComingSoonBadge'
@@ -60,7 +60,8 @@ export default function ProductPage() {
   }
 
   const eligible = isCheckoutEligible(product.slug)
-  const productImage = `${SITE_URL}${product.image}`
+  // The hosted build already turns this into a full address, so only add the domain when it is missing.
+  const productImage = new URL(product.image, SITE_URL).href
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': eligible ? 'Product' : 'TechArticle',
@@ -69,6 +70,18 @@ export default function ProductPage() {
     brand: { '@type': 'Brand', name: 'Peptides4Pets' },
     image: productImage,
     url: `${SITE_URL}/product/${product.slug}`,
+    ...(eligible && {
+      sku: `pets-${product.slug}`,
+      offers: {
+        '@type': 'Offer',
+        url: `${SITE_URL}/product/${product.slug}`,
+        price: priceForSlug(product.slug).toFixed(2),
+        priceCurrency: 'ZAR',
+        availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: { '@type': 'Organization', name: 'Peptides4Pets' },
+      },
+    }),
   }
 
   return (

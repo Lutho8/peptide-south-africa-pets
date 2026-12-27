@@ -3,6 +3,7 @@ import { asset } from '@/lib/asset'
 import { ArrowRight } from 'lucide-react'
 import type { BlogArticle } from '@/lib/blog'
 import { PRODUCTS, getPetProduct } from '@/lib/data'
+import { DELIVERY_FEE, FREE_SHIPPING_THRESHOLD } from '@/lib/cart'
 import { fmtDate, useBlogChrome } from '@/lib/blogChrome'
 
 /* --------------------------- product CTA ---------------------------- */
@@ -38,6 +39,38 @@ export function RelatedProductCard({ slug }: { slug: string }) {
         <ArrowRight className="h-3.5 w-3.5" />
       </span>
     </Link>
+  )
+}
+
+/* ---------------------------- order box ----------------------------- */
+
+/** Price-and-order box for articles about one catalogue product. */
+export function OrderCard({ slug }: { slug: string }) {
+  const product = getPetProduct(slug)
+  if (!product) return null
+  return (
+    <div className="mb-8 flex flex-col gap-5 rounded-2xl border border-clinical/30 bg-warmwhite p-5 sm:flex-row sm:items-center">
+      <img
+        src={product.image}
+        alt={product.name}
+        width={96}
+        height={96}
+        className="h-24 w-24 shrink-0 rounded-xl border border-sand object-cover"
+      />
+      <div className="min-w-0 flex-1">
+        <p className="font-serif text-xl font-semibold text-espresso">{product.name}</p>
+        <p className="mt-1 text-lg font-semibold text-espresso">R{product.price.toLocaleString('en-US')} a vial</p>
+        <p className="mt-1 text-sm text-espresso-70">
+          In stock. Delivery R{DELIVERY_FEE}, or free from R{FREE_SHIPPING_THRESHOLD.toLocaleString('en-US')}.
+        </p>
+      </div>
+      <Link
+        to={`/product/${slug}`}
+        className="inline-flex min-h-11 items-center justify-center rounded-full bg-clinical px-6 py-3 text-center font-semibold text-cream transition-colors hover:bg-espresso"
+      >
+        View and order
+      </Link>
+    </div>
   )
 }
 

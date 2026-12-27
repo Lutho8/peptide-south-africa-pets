@@ -12,6 +12,7 @@
  */
 
 import { evidenceArticles } from './evidenceArticles.ts'
+import { petSearchArticles } from './petSearchArticles.ts'
 
 export interface BlogCitation {
   /** Authors, e.g. "He L, Feng D, Guo H, et al." */
@@ -27,8 +28,12 @@ export interface BlogSection {
   /** Anchor id for the table of contents. */
   id: string
   heading: string
-  /** Paragraphs; may contain {{cite:n}} tokens. */
+  /** Paragraphs; may contain {{cite:n}} tokens and [text](/path) links. */
   paragraphs: string[]
+  /** Optional numbered steps, shown after the paragraphs. Same tokens as paragraphs. */
+  steps?: string[]
+  /** Optional comparison table, shown last. Same tokens as paragraphs. */
+  table?: { headers: string[]; rows: string[][] }
 }
 
 export interface BlogFaq {
@@ -49,6 +54,8 @@ export interface BlogArticle {
   heroWidth?: number
   heroHeight?: number
   heroAlt: string
+  /** CSS object-position, for tall photos whose subject the wide crop would miss */
+  heroPosition?: string
   category: string
   /** 1–2 sentence teaser for cards / OG. */
   excerpt: string
@@ -59,7 +66,15 @@ export interface BlogArticle {
   sections: BlogSection[]
   faq: BlogFaq[]
   citations: BlogCitation[]
+  /** Catalogue slug for a price-and-order box near the top, in place of the related-product cards. */
+  orderProduct?: string
+  /** Adds the owner's required release disclaimer above the standing one. */
+  releaseDisclaimer?: boolean
 }
+
+/** Exact wording required on newly released content. */
+export const RELEASE_DISCLAIMER =
+  'This content is for educational purposes only. These compounds are intended for research use. Nothing here is medical advice.'
 
 /** Compliance line rendered at the foot of every article (EN, fixed). */
 export const BLOG_DISCLAIMER =
@@ -195,142 +210,6 @@ const BPC157: BlogArticle = {
       journal: 'SAHPRA',
       year: 2026,
       url: 'https://www.sahpra.org.za/peptide-products-public-information/',
-    },
-  ],
-}
-
-/* ------------------------------------------------------------------ */
-/* 2 · BPC-157 South Africa                                            */
-/* ------------------------------------------------------------------ */
-
-const BPC157_SOUTH_AFRICA: BlogArticle = {
-  slug: 'bpc-157-south-africa',
-  title: 'BPC-157 South Africa: A Pet Owner\'s Guide to Availability, Regulation and Evidence',
-  metaDescription:
-    'A South African evidence and regulatory guide to BPC-157, including SAHPRA’s public warning, the limited canine pharmacokinetic evidence and the claims that remain unsupported.',
-  keywords: [
-    'BPC-157 South Africa',
-    'BPC-157 for dogs South Africa',
-    'BPC-157 regulation South Africa',
-    'SAHPRA BPC-157',
-    'BPC-157 Cape Town',
-    'pet peptides South Africa',
-  ],
-  publishDate: '2026-07-25',
-  modifiedDate: '2026-09-02',
-  readMinutes: 8,
-  heroImage: '/dog-portrait-2.png',
-  heroAlt: 'A South African Boerboel resting against a warm cream background',
-  category: 'South Africa Guides',
-  excerpt:
-    'BPC-157 searches in South Africa usually end at grey-market sellers, import delays or confusing SAHPRA status. Here is what local pet owners actually need to know.',
-  relatedProducts: ['bpc-157', 'recovery-blend', 'mobility-collagen'],
-  meaningBox: {
-    title: 'What this means for your dog',
-    body: 'SAHPRA explicitly names BPC-157 among unregistered peptides marketed unlawfully in South Africa. A research-use label or certificate of analysis does not establish veterinary approval, clinical effectiveness or lawful therapeutic supply.',
-  },
-  sections: [
-    {
-      id: 'why-sa-searches-matter',
-      heading: 'Why "BPC-157 South Africa" is its own search',
-      paragraphs: [
-        'South African pet owners often reach this search while looking for help with mobility, injury or gastrointestinal symptoms. Those symptoms need a veterinary diagnosis; search popularity and testimonials do not establish that BPC-157 is an appropriate treatment.',
-        'The South African question is primarily regulatory and evidentiary. SAHPRA warns that BPC-157 is among unregistered peptides marketed unlawfully online and through informal channels, and that unregistered peptides can present contamination, interaction and unknown long-term risks.{{cite:3}}',
-      ],
-    },
-    {
-      id: 'sahpra-status',
-      heading: 'What SAHPRA says about BPC-157 for pets',
-      paragraphs: [
-        'SAHPRA states that products intended to treat, prevent or alter bodily functions must be registered before sale and identifies BPC-157 as an example of an illegally marketed peptide.{{cite:3}} For animals, access to an unregistered veterinary medicine is governed by a specific application pathway; it is not created by a seller calling a product “research” or “nutritional.”{{cite:4}}',
-        'A certificate of analysis can be useful quality documentation, but it cannot prove clinical benefit, long-term safety or regulatory approval. Product-specific status should be verified through SAHPRA’s registered veterinary-product resources or directly with the regulator.',
-      ],
-    },
-    {
-      id: 'import-problem',
-      heading: 'Why online and imported supply raises additional risk',
-      paragraphs: [
-        'SAHPRA specifically cautions against peptides obtained through online vendors, social media, gyms and informal suppliers.{{cite:3}} Importation also does not convert an unregistered product into an approved veterinary medicine.',
-        'Identity and contamination are separate from efficacy. Even an authentic, high-purity compound remains unproven for treating canine disease. Conversely, an uploaded COA may not represent the bottle being offered unless the batch and chain of custody can be independently matched.',
-      ],
-    },
-    {
-      id: 'evidence-summary',
-      heading: 'What the evidence actually looks like',
-      paragraphs: [
-        'The science does not change because you live in Cape Town rather than California. The only formal dog study remains the 2022 pharmacokinetic trial by He and colleagues, which reported that BPC-157 was well tolerated in six beagles and reached roughly 45–51% intramuscular bioavailability.{{cite:1}} That is an absorption-and-safety finding, not proof that it heals tendons or guts in dogs.',
-        'The rest of the literature is preclinical: rat tendon fibroblast studies, rodent gut-healing models and cell-culture work on angiogenesis.{{cite:2}} It is a consistent but unproven signal. Any South African seller promising cures, guaranteed tendon repair or "works in 48 hours" is selling marketing, not evidence. The honest position — and the one Peptides4Pets takes — is that BPC-157 is biologically plausible, well tolerated in the one canine PK study, and not yet proven effective in any species.',
-      ],
-    },
-    {
-      id: 'buying-sa',
-      heading: 'How to verify a veterinary health-product claim',
-      paragraphs: [
-        'Ask for the exact South African registration status and indication, then verify it using SAHPRA’s veterinary-product resources rather than relying on a seller’s screenshot. Check whether the cited study involved dogs, measured treatment outcomes, and matches the product and claim being promoted.',
-        'Do not use a human-labelled peptide product in an animal or use online guidance to create a dose. Seek veterinary assessment for injury, pain, mobility change, vomiting, diarrhoea or weight loss; an unregistered peptide should never delay diagnosis or registered treatment.',
-      ],
-    },
-    {
-      id: 'safety-sa',
-      heading: 'Safety notes for SA pet owners',
-      paragraphs: [
-        'The 2022 beagle study reported good tolerability, but six dogs is not a safety database.{{cite:1}} Be extra cautious with pets on chronic medication, pets with a cancer history (angiogenesis can help wounds and, in theory, tumours), pregnant or lactating animals, and puppies or kittens with immature metabolisms.',
-        'Storage instructions cannot cure an unregistered-product problem. If an authorised veterinary product is prescribed or supplied, follow its approved label and the veterinarian’s instructions. Report suspected unlawful supply or adverse effects through the appropriate SAHPRA channels.',
-      ],
-    },
-  ],
-  faq: [
-    {
-      q: 'Is BPC-157 legal in South Africa for pets?',
-      a: 'SAHPRA names BPC-157 among unregistered peptides marketed unlawfully in South Africa. Calling a product “research” or “nutritional” does not itself authorise therapeutic sale or administration. Product-specific questions should be checked with SAHPRA and a veterinarian.',
-    },
-    {
-      q: 'Can I import BPC-157 for my dog?',
-      a: 'Importation does not establish veterinary approval or safety. South Africa has formal requirements for access to unregistered veterinary medicines, and SAHPRA warns against unverified online peptide products. Ask SAHPRA or your veterinarian about the applicable product-specific pathway.',
-    },
-    {
-      q: 'How much does BPC-157 cost in South Africa?',
-      a: 'Price is not a reliable indicator of identity, approval, safety or effectiveness. We do not provide purchasing guidance for an unregistered veterinary treatment; verify product status with SAHPRA and discuss registered options with a veterinarian.',
-    },
-    {
-      q: 'Is BPC-157 approved by SAHPRA?',
-      a: 'SAHPRA’s public peptide warning identifies BPC-157 as an unregistered peptide marketed unlawfully. Check the current registered-product resources or contact SAHPRA for a product-specific determination.',
-    },
-    {
-      q: 'What should I ask a local seller before buying BPC-157?',
-      a: 'Do not rely on seller assurances. Ask for the exact SAHPRA registration details and independently verify them. A COA or business registration does not establish veterinary approval, clinical safety or effectiveness.',
-    },
-  ],
-  citations: [
-    {
-      authors: 'He L, Feng D, Guo H, et al.',
-      title:
-        'Pharmacokinetics, distribution, metabolism, and excretion of body-protective compound 157, a potential drug for treating various wounds, in rats and dogs',
-      journal: 'Frontiers in Pharmacology',
-      year: 2022,
-      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9794587/',
-    },
-    {
-      authors: 'Chang CH, Tsai WC, Lin MS, Hsu YH, Pang JH',
-      title:
-        'The promoting effect of pentadecapeptide BPC 157 on tendon healing involves tendon outgrowth, cell survival, and cell migration',
-      journal: 'Journal of Applied Physiology',
-      year: 2011,
-      url: 'https://pubmed.ncbi.nlm.nih.gov/21030672/',
-    },
-    {
-      authors: 'South African Health Products Regulatory Authority',
-      title: 'Peptide Products — Public Information',
-      journal: 'SAHPRA',
-      year: 2026,
-      url: 'https://www.sahpra.org.za/peptide-products-public-information/',
-    },
-    {
-      authors: 'South African Health Products Regulatory Authority',
-      title: 'Guidelines on Access to Unregistered Veterinary Medicines',
-      journal: 'SAHPRA',
-      year: 2022,
-      url: 'https://www.sahpra.org.za/wp-content/uploads/2022/07/SAHPGL-PEM-VET-01_v4-Guidelines-on-Access-to-Unregistered-Veterinary-Medicines.pdf',
     },
   ],
 }
@@ -1048,7 +927,7 @@ const CALMING: BlogArticle = {
 /* Registry + helpers                                                  */
 /* ------------------------------------------------------------------ */
 
-export const BLOG_ARTICLES: BlogArticle[] = [...evidenceArticles, BPC157, BPC157_SOUTH_AFRICA, COLLAGEN, TB500, KPV, LONGEVITY, CALMING]
+export const BLOG_ARTICLES: BlogArticle[] = [...petSearchArticles, ...evidenceArticles, BPC157, COLLAGEN, TB500, KPV, LONGEVITY, CALMING]
 
 export function getArticleBySlug(slug?: string): BlogArticle | undefined {
   if (!slug) return undefined

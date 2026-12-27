@@ -10,7 +10,9 @@ const write = (rel, s) => writeFileSync(new URL(`../${rel}`, import.meta.url), s
 const ORIGIN = process.env.VITE_ASSET_ORIGIN ||
   (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
     ? `https://${process.env.VERCEL_URL}`
-    : 'https://pets.peptide-south-africa.com');
+    : process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main' && process.env.CF_PAGES_URL
+      ? process.env.CF_PAGES_URL // Cloudflare preview: load its own files, not the live site's
+      : 'https://pets.peptide-south-africa.com');
 
 // 1) asset helper
 write('src/lib/asset.ts', `/**
@@ -92,7 +94,7 @@ let changed = 0;
 for (const rel of walk('src')) {
   // blog.ts is also imported directly by the build-time discovery generators;
   // keep its public paths framework-neutral and resolve them at render sites.
-  if (!/\.tsx?$/.test(rel) || rel === 'src/lib/asset.ts' || rel === 'src/lib/blog.ts') continue;
+  if (!/\.tsx?$/.test(rel) || rel === 'src/lib/asset.ts' || rel === 'src/lib/blog.ts' || rel === 'src/lib/petSearchArticles.ts') continue;
   const before = read(rel);
   let s = before;
   s = s.replace(attr, (_m, a, _q, p) => `${a}={asset('${p}')}`);

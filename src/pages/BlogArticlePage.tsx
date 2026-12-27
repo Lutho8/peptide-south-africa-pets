@@ -3,12 +3,13 @@ import { Helmet } from 'react-helmet-async'
 import { ArrowLeft, ArrowRight, FileText } from 'lucide-react'
 import {
   BLOG_DISCLAIMER,
+  RELEASE_DISCLAIMER,
   articleCanonical,
   getArticleBySlug,
   getRelatedArticles,
   SITE_URL,
 } from '@/lib/blog'
-import { ArticleCard, RelatedProductCard } from '@/components/BlogShared'
+import { ArticleCard, OrderCard, RelatedProductCard } from '@/components/BlogShared'
 import { fmtDate, renderWithCitations, useBlogChrome } from '@/lib/blogChrome'
 import PreferredSourcesButton from '@/components/PreferredSourcesButton'
 import { asset } from '@/lib/asset'
@@ -143,6 +144,7 @@ export default function BlogArticlePage() {
             src={asset(article.heroImage)}
             alt={article.heroAlt}
             className="aspect-[21/9] w-full rounded-3xl border border-sand object-cover"
+            style={article.heroPosition ? { objectPosition: article.heroPosition } : undefined}
           />
         </div>
       </header>
@@ -190,10 +192,11 @@ export default function BlogArticlePage() {
         {/* Article body */}
         <article className="max-w-3xl">
           {article.slug === dogDiary.slug && <FounderDogDiary />}
+          {article.orderProduct && <OrderCard slug={article.orderProduct} />}
           <PreferredSourcesButton className="mb-8" />
           {article.sections.map((section, sIdx) => (
-            <section key={section.id} id={section.id} className="scroll-mt-28">
-              <h2 className="mt-10 font-serif text-2xl font-semibold text-espresso first:mt-0 md:text-3xl">
+            <section key={section.id} id={section.id} className={`scroll-mt-28 ${sIdx > 0 ? 'mt-10' : ''}`}>
+              <h2 className="font-serif text-2xl font-semibold text-espresso md:text-3xl">
                 {section.heading}
               </h2>
               {section.paragraphs.map((p, i) => (
@@ -201,6 +204,29 @@ export default function BlogArticlePage() {
                   {renderWithCitations(p)}
                 </p>
               ))}
+              {section.steps && (
+                <ol className="mt-4 list-decimal space-y-3 pl-6 text-base leading-[1.85] text-espresso-70 marker:font-semibold marker:text-amber-deep md:text-lg">
+                  {section.steps.map((step, i) => (
+                    <li key={i} className="pl-1">{renderWithCitations(step)}</li>
+                  ))}
+                </ol>
+              )}
+              {section.table && (
+                <div className="mt-6 overflow-x-auto rounded-2xl border border-sand bg-warmwhite">
+                  <table className="w-full text-left text-sm leading-relaxed text-espresso-70 md:text-base">
+                    <thead className="bg-cream-2 text-espresso">
+                      <tr>{section.table.headers.map((h) => <th key={h} scope="col" className="p-3 align-top font-semibold md:p-4">{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, r) => (
+                        <tr key={r} className="border-t border-sand">
+                          {row.map((cell, i) => <td key={i} className="p-3 align-top md:p-4">{renderWithCitations(cell)}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               {/* "What this means for your dog" box after the second section */}
               {sIdx === 1 && (
                 <div className="mt-8 rounded-2xl border border-clinical/30 bg-clinical-tint p-6">
@@ -220,6 +246,9 @@ export default function BlogArticlePage() {
             <p className="mono-label !text-[10px] leading-relaxed text-alert">
               {BLOG_DISCLAIMER.toUpperCase()}
             </p>
+            {article.releaseDisclaimer && (
+              <p className="mt-3 text-sm leading-relaxed text-alert">{RELEASE_DISCLAIMER}</p>
+            )}
           </div>
 
           {/* FAQ */}
@@ -274,6 +303,8 @@ export default function BlogArticlePage() {
 
           {/* Related products */}
           <section className="mt-14">
+            {!article.releaseDisclaimer && (
+              <>
             <h2 className="font-serif text-2xl font-semibold text-espresso">
               {chrome.relatedProducts}
             </h2>
@@ -282,6 +313,8 @@ export default function BlogArticlePage() {
                 <RelatedProductCard key={slug} slug={slug} />
               ))}
             </div>
+              </>
+            )}
             <Link
               to="/quiz"
               className="mono-label mt-6 inline-flex items-center gap-2 rounded-full bg-espresso px-6 py-3 !text-[11px] text-cream transition-colors hover:bg-amber-deep"

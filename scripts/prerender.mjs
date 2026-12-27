@@ -56,6 +56,8 @@ for (const route of routes) {
   try {
     const { html, head } = await render(route)
     const extracted = extractPrerenderHead(html)
+    if (/LOADING…|<div hidden id="S:/.test(html)) throw new Error('page text is hidden behind the loading message')
+    if (route.startsWith('/product/') && !/"price":"\d+\.\d{2}","priceCurrency":"ZAR"/.test(html)) throw new Error('product data has no price')
     let page = template.replace(
       '<div id="root"></div>',
       `<div id="root" data-prerender-path="${route}">${extracted.body}</div>`,

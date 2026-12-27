@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import { useI18n } from '@/lib/i18n'
 
 /* --------------------- bilingual blog chrome --------------------- */
@@ -67,11 +68,20 @@ export function fmtDate(iso: string): string {
 }
 
 /**
- * Render paragraph text, converting `{{cite:n}}` tokens into superscript
- * links that jump to the numbered reference list.
+ * Render paragraph text. `{{cite:n}}` becomes a superscript link to the
+ * numbered reference list; `[text](/path)` becomes a link.
  */
 export function renderWithCitations(text: string): ReactNode[] {
-  return text.split(/(\{\{cite:\d+\}\})/g).map((part, i) => {
+  return text.split(/(\{\{cite:\d+\}\}|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
+    if (link) {
+      const className = 'font-semibold text-clinical underline hover:text-espresso'
+      return link[2].startsWith('/') ? (
+        <Link key={i} to={link[2]} className={className}>{link[1]}</Link>
+      ) : (
+        <a key={i} href={link[2]} className={className}>{link[1]}</a>
+      )
+    }
     const m = part.match(/^\{\{cite:(\d+)\}\}$/)
     if (!m) return <span key={i}>{part}</span>
     return (

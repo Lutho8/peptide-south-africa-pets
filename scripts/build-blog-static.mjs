@@ -17,7 +17,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_DIR = join(ROOT, 'public', 'blog')
 
-const { BLOG_ARTICLES, BLOG_DISCLAIMER, SITE_URL } = await import(
+const { BLOG_ARTICLES, BLOG_DISCLAIMER, RELEASE_DISCLAIMER, SITE_URL } = await import(
   `${pathToFileURL(join(ROOT, 'src', 'lib', 'blog.ts')).href}?v=${Date.now()}`
 )
 
@@ -27,9 +27,9 @@ const dogDiary = JSON.parse(readFileSync(join(ROOT, 'src/lib/founderDogVideos.js
 const esc = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-/** Convert {{cite:n}} tokens into superscript links to the reference list. */
+/** Convert {{cite:n}} tokens into superscript reference links, and [text](url) into links. */
 const withCites = (text) =>
-  esc(text).replace(/\{\{cite:(\d+)\}\}/g, (_m, n) => `<sup><a href="#ref-${n}">[${n}]</a></sup>`)
+  esc(text).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/\{\{cite:(\d+)\}\}/g, (_m, n) => `<sup><a href="#ref-${n}">[${n}]</a></sup>`)
 
 const fmtDate = (iso) =>
   new Date(`${iso}T00:00:00`)
@@ -62,6 +62,8 @@ const CSS = `
   aside.toc a:hover { color: var(--amberdeep); }
   article p { color: var(--espresso70); font-size: 17px; }
   sup a { color: var(--amberdeep); text-decoration: none; font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; }
+  article ol { color: var(--espresso70); font-size: 17px; }
+  .tablewrap { overflow-x: auto; } table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid var(--sand); padding: 10px; text-align: left; vertical-align: top; font-size: 15px; }
   .meaning { background: var(--clinicaltint); border: 1px solid rgba(30,77,59,.3); border-radius: 16px; padding: 22px; margin: 28px 0; }
   .meaning p:last-child { font-family: Fraunces, Georgia, serif; font-size: 18px; color: var(--espresso); margin-bottom: 0; }
   .disclaimer { border: 1px solid rgba(163,59,46,.4); background: var(--warmwhite); border-radius: 16px; padding: 18px; margin-top: 36px; color: var(--alert); }
@@ -125,7 +127,11 @@ function render(a, related) {
     .join('\n          ')
   const sections = a.sections
     .map((s, idx) => {
-      const paras = s.paragraphs.map((p) => `<p>${withCites(p)}</p>`).join('\n        ')
+      const steps = s.steps ? `\n        <ol>${s.steps.map((step) => `<li>${withCites(step)}</li>`).join('')}</ol>` : ''
+      const table = s.table
+        ? `\n        <div class="tablewrap"><table><thead><tr>${s.table.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map((row) => `<tr>${row.map((cell) => `<td>${withCites(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+        : ''
+      const paras = s.paragraphs.map((p) => `<p>${withCites(p)}</p>`).join('\n        ') + steps + table
       const meaning =
         idx === 1
           ? `\n        <div class="meaning">
@@ -232,7 +238,7 @@ function render(a, related) {
 ${a.slug === dogDiary.slug ? `      <section id="founder-dog-diary"><h2>${esc(dogDiary.heading)}</h2><p>${esc(dogDiary.intro)}</p><p>${esc(dogDiary.context)}</p><ol>${dogDiary.clips.map(c => `<li><figure><figcaption><h3>${c.number}. ${esc(c.title)}</h3><p>${esc(c.description)}</p></figcaption><video controls playsinline preload="none" poster="${c.poster}" aria-label="Clip ${c.number}: ${esc(c.title)}" style="width:100%;max-height:520px;background:#000"><source src="${c.src}" type="video/mp4"><a href="${c.src}">Open clip ${c.number}</a></video></figure></li>`).join('')}</ol><p>${esc(dogDiary.editing)}</p></section>` : ''}
       ${sections}
 
-      <div class="disclaimer mono">${esc(BLOG_DISCLAIMER)}</div>
+      <div class="disclaimer mono">${esc(BLOG_DISCLAIMER)}</div>${a.releaseDisclaimer ? `\n      <p>${esc(RELEASE_DISCLAIMER)}</p>` : ''}
 
       <section id="faq">
         <h2>Honest answers.</h2>

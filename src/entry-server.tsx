@@ -44,6 +44,10 @@ export function render(url: string): Promise<RenderResult> {
     output.on('error', reject)
 
     const { pipe } = renderToPipeableStream(app, {
+      // React moves any finished section over 12,800 bytes into a hidden block that
+      // only a script can put back, and leaves the "LOADING…" fallback in its place.
+      // These pages are saved as files, so always write the content where it belongs.
+      progressiveChunkSize: Number.MAX_SAFE_INTEGER,
       onAllReady() {
         pipe(output)
       },

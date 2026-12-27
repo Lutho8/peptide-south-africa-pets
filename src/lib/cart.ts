@@ -43,6 +43,8 @@ export const CART_CLOSE_EVENT = 'psa-cart-close'
 export const FOUNDING_DISCOUNT = 0.2
 /** Free-shipping threshold in ZAR. */
 export const FREE_SHIPPING_THRESHOLD = 1500
+/** Delivery charge below the threshold, in ZAR. */
+export const DELIVERY_FEE = 89
 
 export function getCart(): CartItem[] {
   try {

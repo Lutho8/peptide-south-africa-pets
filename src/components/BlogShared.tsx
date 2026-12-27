@@ -17,7 +17,7 @@ export function RelatedProductCard({ slug }: { slug: string }) {
   return (
     <Link
       to={to}
-      className="group flex items-center gap-4 rounded-2xl border border-sand bg-warmwhite p-4 transition-colors hover:border-amber"
+      className="group flex min-w-0 items-center gap-4 rounded-2xl border border-sand bg-warmwhite p-4 transition-colors hover:border-amber"
     >
       <img
         src={product.image}

@@ -805,7 +805,7 @@ export const CITATION_RECORDS: CitationRecord[] = [
     chip: 'BPC-157',
     chipSlug: 'bpc-157',
     summary:
-      "US pet peptide retail pricing of $99–$149/month (Integrative Peptides PetTides) and mainstream media coverage (Men's Health, 2026) indicate established, growing demand — at prices Peptides4Pets will undercut locally.",
+      "US pet peptide retail pricing of $99–$149/month (Integrative Peptides PetTides) and mainstream media coverage (Men's Health, 2026) indicate established, growing demand.",
     source: 'MARKET & MEDIA RESEARCH 2025–26',
   },
 ];

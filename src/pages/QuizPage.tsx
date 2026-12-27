@@ -374,7 +374,7 @@ export default function QuizPage() {
             src="/coa-stamp.svg"
             alt=""
             aria-hidden
-            className="absolute -bottom-6 -right-6 h-24 w-24 rotate-12"
+            className="absolute -bottom-6 -right-1 h-24 w-24 rotate-12 sm:-right-6"
           />
         </div>
       </div>

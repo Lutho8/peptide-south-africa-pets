@@ -198,7 +198,7 @@ export default function BlogArticlePage() {
         </aside>
 
         {/* Article body */}
-        <article className="max-w-3xl">
+        <article className="min-w-0 max-w-3xl">
           {article.slug === dogDiary.slug && <FounderDogDiary />}
           {article.orderProduct && <OrderCard slug={article.orderProduct} />}
           <PreferredSourcesButton className="mb-8" />

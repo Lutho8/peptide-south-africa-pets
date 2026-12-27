@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { flushPendingArticle } from '@/lib/analytics'
 
 const STORAGE_KEY = 'psa-cookie-consent'
 const LEGACY_KEY = 'rtt-cookie-consent'
@@ -16,6 +17,7 @@ export default function CookieConsent() {
   const choose = (choice: 'accepted' | 'declined') => {
     localStorage.setItem(STORAGE_KEY, choice)
     setVisible(false)
+    if (choice === 'accepted') flushPendingArticle()
   }
 
   if (!visible) return null

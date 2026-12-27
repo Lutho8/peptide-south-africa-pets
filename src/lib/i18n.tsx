@@ -581,7 +581,7 @@ Object.assign(en, {
   /* ---------------- Product page ---------------- */
   'pdp.notFound.overline': 'CATALOG / NOT FOUND',
   'pdp.notFound.title': 'We don’t make that one (yet).',
-  'pdp.notFound.body': 'Five formulas are in development — every one of them has a waitlist.',
+  'pdp.notFound.body': 'Five products are on sale now. See them all in the catalogue.',
   'pdp.notFound.cta': 'Back to the catalog',
   'pdp.crumb': 'CATALOG',
   'pdp.firstLaunch': '★ FIRST TO LAUNCH — EST. Q1 2026',
@@ -1272,7 +1272,7 @@ Object.assign(af, {
   /* ---------------- Product page ---------------- */
   'pdp.notFound.overline': 'KATALOGUS / NIE GEVIND NIE',
   'pdp.notFound.title': 'Daardie een maak ons (nog) nie.',
-  'pdp.notFound.body': 'Vyf formules is in ontwikkeling — elkeen het ’n waglys.',
+  'pdp.notFound.body': 'Vyf produkte is nou te koop. Sien almal in die katalogus.',
   'pdp.notFound.cta': 'Terug na die katalogus',
   'pdp.crumb': 'KATALOGUS',
   'pdp.firstLaunch': '★ EERSTE OM TE LANSEER — VERWAG K1 2026',
@@ -1469,10 +1469,12 @@ Object.assign(en, {
     'No treatment recommendation is provided. Review the research-material evidence profile with your veterinarian.',
   'vetpack.dose.scoop':
     'Follow the supplied product label. Ask your veterinarian about suitability and serving size.',
-  'vetpack.mon.default':
+  'vetpack.mon.scoop':
     'BASELINE WEIGHT + CONDITION SCORE · RECHECK AT WEEK 6 · STOP IF GI UPSET OR LETHARGY · NOT FOR PREGNANT/LACTATING ANIMALS · FLAG CHRONIC NSAIDS / IMMUNOSUPPRESSANTS',
+  'vetpack.mon.default':
+    'BASELINE WEIGHT + CONDITION SCORE · NOT FOR PREGNANT/LACTATING ANIMALS · FLAG CHRONIC NSAIDS / IMMUNOSUPPRESSANTS',
   'vetpack.mon.immune':
-    'REVIEW CHRONIC MEDICATION FIRST · BASELINE WEIGHT + CONDITION SCORE · RECHECK AT WEEK 6 · STOP IF GI UPSET OR LETHARGY · NOT FOR PREGNANT/LACTATING ANIMALS',
+    'REVIEW CHRONIC MEDICATION FIRST · BASELINE WEIGHT + CONDITION SCORE · NOT FOR PREGNANT/LACTATING ANIMALS',
   'vetpack.waItem':
     '[{n}] {product} ({compound})\nEvidence: {evidence}\nCitation: {citation}\nDosing: {dosing}\nMonitoring: {monitoring}',
   'vetpack.waMsg':
@@ -1505,15 +1507,6 @@ Object.assign(en, {
 
   /* waitlist confirmation handoff */
   'wlp.dashboard': 'VIEW MY QUEUE DASHBOARD →',
-
-  /* credibility block */
-  'cred.overline': 'ADVISORY & TESTING',
-  'cred.title': 'Reviewed by people who answer for it.',
-  'cred.sub':
-    'Protocols and certificates carry names, not logos. Our advisory vet signs off every dosing chart; our partner lab signs off every batch.',
-  'cred.vet.card': 'ADVISORY VETERINARIAN',
-  'cred.lab.card': 'INDEPENDENT TESTING LAB',
-  'cred.disclaimer': 'ADVISORY DETAILS FINALIZED AT LAUNCH',
 
   /* PDP batch → COA link */
   'pdp.batchLine': 'THIS BATCH: {batch}',
@@ -1596,10 +1589,12 @@ Object.assign(af, {
     'Geen behandelingsaanbeveling word verskaf nie. Hersien die navorsingsmateriaal-bewysprofiel saam met jou veearts.',
   'vetpack.dose.scoop':
     'Volg die verskafte produketiket. Vra jou veearts oor geskiktheid en porsiegrootte.',
-  'vetpack.mon.default':
+  'vetpack.mon.scoop':
     'BASISLYN-GEWIG + KONDISIETELLING · HERSIEN BY WEEK 6 · STOP BY DERMONTEURDHEID OF LETHARGIE · NIE VIR DRAGTIGE/LAKTERENDE DIERE NIE · MERK CHRONIESE NSAIDS / IMMUUNONDERDRUKKERS',
+  'vetpack.mon.default':
+    'BASISLYN-GEWIG + KONDISIETELLING · NIE VIR DRAGTIGE/LAKTERENDE DIERE NIE · MERK CHRONIESE NSAIDS / IMMUUNONDERDRUKKERS',
   'vetpack.mon.immune':
-    'HERSIEN EERS CHRONIESE MEDISYNE · BASISLYN-GEWIG + KONDISIETELLING · HERSIEN BY WEEK 6 · STOP BY DERMONTEURDHEID OF LETHARGIE · NIE VIR DRAGTIGE/LAKTERENDE DIERE NIE',
+    'HERSIEN EERS CHRONIESE MEDISYNE · BASISLYN-GEWIG + KONDISIETELLING · NIE VIR DRAGTIGE/LAKTERENDE DIERE NIE',
   'vetpack.waItem':
     '[{n}] {product} ({compound})\nBewys: {evidence}\nSitasie: {citation}\nDosering: {dosing}\nMonitering: {monitoring}',
   'vetpack.waMsg':
@@ -1634,13 +1629,6 @@ Object.assign(af, {
   'wlp.dashboard': 'SIEN MY RY-KONTROLEPANEEL →',
 
   /* geloofwaardigheidsblok */
-  'cred.overline': 'ADVIES & TOETSING',
-  'cred.title': 'Hersien deur mense wat daarvoor instaan.',
-  'cred.sub':
-    'Protokolle en sertifikate dra name, nie logo’s nie. Ons adviesveearts teken elke doseringstabel af; ons vennootlaboratorium teken elke lot af.',
-  'cred.vet.card': 'ADVIESVEEARTS',
-  'cred.lab.card': 'ONAFHANKLIKE TOETSLABORATORIUM',
-  'cred.disclaimer': 'ADVIESBESONDERHEDE WORD BY LANSERING GEFINALISEER',
 
   /* PDP lot → COA-skakel */
   'pdp.batchLine': 'HIERDIE LOT: {batch}',

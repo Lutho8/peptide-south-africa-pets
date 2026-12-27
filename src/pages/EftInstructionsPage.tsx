@@ -7,7 +7,7 @@ import type { EftInstructionsState } from '@/lib/eftCheckout'
 import { zar } from '@/lib/cart'
 import { useCheckoutCopy } from '@/pages/checkoutCopy'
 import Seo from '@/components/Seo'
-import { trackPets } from '@/lib/analytics'
+import { articleSource, trackPets } from '@/lib/analytics'
 
 /**
  * /checkout/eft-instructions — bank details for the pending EFT order.
@@ -35,6 +35,7 @@ export default function EftInstructionsPage() {
     trackPets('pets_eft_instructions_shown', {
       order_id: trackedOrderId,
       server_confirmed_amount_zar: trackedAmount,
+      ...articleSource(),
     })
   }, [trackedAmount, trackedOrderId])
 

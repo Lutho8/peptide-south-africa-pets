@@ -54,6 +54,8 @@ export interface BlogArticle {
   heroWidth?: number
   heroHeight?: number
   heroAlt: string
+  /** Marketing idea ID, recorded with orders that follow from this page */
+  ideaId?: string
   /** CSS object-position, for tall photos whose subject the wide crop would miss */
   heroPosition?: string
   category: string
